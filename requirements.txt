@@ -1,0 +1,7 @@
+# Required packages for SMB text search tool
+python-docx>=0.8.11
+openpyxl>=3.0.9
+python-pptx>=0.6.21
+pdfplumber>=0.7.2
+pysmb>=1.2.6
+chardet>=4.0.0
