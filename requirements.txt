@@ -1,0 +1,6 @@
+# Dependencies for SMB Text Search Application
+python-docx>=0.8.11
+openpyxl>=3.0.9
+python-pptx>=0.6.21
+pdfplumber>=0.7.5
+chardet>=4.0.0
