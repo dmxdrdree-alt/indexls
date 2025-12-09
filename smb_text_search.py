@@ -109,6 +109,9 @@ class SMBTextSearchApp:
         # Привязываем двойной клик к открытию файла
         self.results_tree.bind('<Double-1>', self.open_selected_file)
         
+        # Добавляем кнопку для перехода к папке файла
+        ttk.Button(main_frame, text="Перейти к папке", command=self.open_folder_of_selected_file).grid(row=8, column=0, columnspan=2, pady=5)
+        
         # Настройка веса для растяжения
         main_frame.columnconfigure(0, weight=1)
         main_frame.rowconfigure(7, weight=1)
@@ -416,6 +419,29 @@ class SMBTextSearchApp:
         except Exception as e:
             logger.error(f"Не удалось открыть файл {file_path}: {e}")
             messagebox.showerror("Ошибка", f"Не удалось открыть файл:\n{e}")
+    
+    def open_folder_of_selected_file(self):
+        """Открыть папку, содержащую выбранный файл, в проводнике"""
+        selected_item = self.results_tree.selection()
+        if not selected_item:
+            messagebox.showinfo("Информация", "Выберите файл из списка результатов")
+            return
+        
+        item = self.results_tree.item(selected_item[0])
+        file_path = item['values'][0]
+        
+        try:
+            folder_path = os.path.dirname(file_path)
+            
+            if sys.platform == "win32":
+                os.startfile(folder_path)
+            else:
+                # Для Unix-систем
+                import subprocess
+                subprocess.call(["xdg-open", folder_path])
+        except Exception as e:
+            logger.error(f"Не удалось открыть папку {folder_path}: {e}")
+            messagebox.showerror("Ошибка", f"Не удалось открыть папку:\n{e}")
 
 
 def main():
